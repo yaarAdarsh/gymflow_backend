@@ -1,0 +1,1 @@
+export function errorHandler(e,req,res,next) {console.error(e.message);res.status(e.status||(['23505','23503','23514','22P02','22007','22008'].includes(e.code)?400:500)).json({error:e.status?e.message:e.code==='23505'?'Record already exists':e.code?.startsWith('23')||e.code?.startsWith('22')?'Invalid record or value':'Server error'})}

@@ -1,0 +1,14 @@
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
+import routes from './routes/index.js';
+import {errorHandler} from './middleware/error.js';
+const {FRONTEND_URL='http://localhost:3000',PORT=5000}=process.env;
+const app=express();
+app.use(helmet()); app.use(cors({origin:FRONTEND_URL,credentials:true})); app.use(express.json({limit:'100kb'})); app.use(cookieParser());
+app.use((req,res,next)=>{if(!['GET','HEAD','OPTIONS'].includes(req.method)&&req.get('origin')!==FRONTEND_URL)return res.status(403).json({error:'Invalid origin'});next()});
+app.use('/api',routes);
+app.use(errorHandler);
+app.listen(PORT,()=>console.log(`GymFlow API on ${PORT}`));
