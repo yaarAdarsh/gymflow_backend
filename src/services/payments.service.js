@@ -1,4 +1,4 @@
-import {q,db} from '../db.ts';
+import {q,db} from '../db.js';
 import {str,num,fail} from '../utils/validation.js';
 const config={list:'SELECT p.*,m.name AS member FROM payments p JOIN subscriptions s ON s.id=p.subscription_id JOIN members m ON m.id=s.member_id WHERE p.gym_id=$1 ORDER BY p.id DESC'};
 export async function list(gym){return q(config.list,[gym]);}

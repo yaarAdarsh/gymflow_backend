@@ -1,4 +1,4 @@
-import bcrypt from 'bcryptjs';import {q} from '../db.ts';import {str,fail} from '../utils/validation.js';
+import bcrypt from 'bcryptjs';import {q} from '../db.js';import {str,fail} from '../utils/validation.js';
 const role=v=>{if(!['manager','receptionist','trainer'].includes(v))throw fail('Invalid role');return v};
 export const list=g=>q("SELECT id,email,role,active FROM users WHERE gym_id=$1 AND role<>'owner' ORDER BY id DESC",[g]);
 export async function create(g,b){const email=str(b.email).toLowerCase(),password=str(b.password);if(!email.includes('@')||password.length<8||Buffer.byteLength(password)>72)throw fail('Valid email and password of 8–72 bytes required');return (await q('INSERT INTO users(gym_id,email,password_hash,role) VALUES($1,$2,$3,$4) RETURNING id,email,role,active',[g,email,await bcrypt.hash(password,12),role(b.role)]))[0]}

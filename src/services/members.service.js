@@ -1,4 +1,4 @@
-import {q,db} from '../db.ts';
+import {q,db} from '../db.js';
 import {str,num,fail} from '../utils/validation.js';
 const config={list:'SELECT m.*,t.name AS trainer FROM members m LEFT JOIN trainers t ON t.id=m.trainer_id WHERE m.gym_id=$1 AND m.deleted_at IS NULL ORDER BY m.id DESC',insert:'INSERT INTO members(gym_id,name,phone,email) VALUES($1,$2,$3,$4) RETURNING *',values:b=>[str(b.name),str(b.phone),b.email||null],update:'UPDATE members SET name=$3,phone=$4,email=$5 WHERE gym_id=$1 AND id=$2 AND deleted_at IS NULL RETURNING *'};
 export async function list(gym){return q(config.list,[gym]);}

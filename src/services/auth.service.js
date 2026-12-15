@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import {db,q} from '../db.ts';
+import {db,q} from '../db.js';
 import {str,fail} from '../utils/validation.js';
 export async function register(body) {const email=str(body.email).toLowerCase(),password=str(body.password),name=str(body.gym);if(!email.includes('@')||password.length<8||Buffer.byteLength(password)>72)throw fail('Valid email and password of 8–72 bytes required');const hash=await bcrypt.hash(password,12);const c=await db.connect();try{await c.query('BEGIN');const g=(await c.query('INSERT INTO gyms(name) VALUES($1) RETURNING id',[name])).rows[0];const u=(await c.query('INSERT INTO users(gym_id,email,password_hash) VALUES($1,$2,$3) RETURNING *',[g.id,email,hash])).rows[0];await c.query('COMMIT');return u}catch(e){await c.query('ROLLBACK');throw e}finally{c.release()}}
 export async function login(body) {const [u]=await q('SELECT * FROM users WHERE email=$1 AND active',[str(body.email).toLowerCase()]);if(!u||!await bcrypt.compare(str(body.password),u.password_hash))throw fail('Invalid credentials',401);return u}

@@ -13,4 +13,4 @@ Features: owner registration/login/logout, gym-scoped data, member and plan crea
 Verification: backend JavaScript syntax checked with Node. Dependencies were not installed and no live PostgreSQL or browser integration test was performed. Frontend build is unverified. No sample accounts or data are inserted.
 
 ## Modular backend
-Routes are in `backend/src/routes/index.js`, controllers handle HTTP, services own SQL and business logic, and `src/db.ts` exports the shared pool. `tsx` runs the mixed JS/TS backend. Run `npm install` again before `npm run dev`. Existing schema and API paths are unchanged.
+Routes are in `backend/src/routes/index.js`, controllers handle HTTP, services own SQL and business logic, and `src/db.js` exports the shared pool. `tsx` runs the mixed JS/TS backend. Run `npm install` again before `npm run dev`. Existing schema and API paths are unchanged.

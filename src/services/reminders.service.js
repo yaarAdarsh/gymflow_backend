@@ -1,2 +1,2 @@
-import {q} from '../db.ts';
+import {q} from '../db.js';
 export const list=g=>q(`SELECT s.id,m.name,m.phone,s.end_date,s.price-COALESCE((SELECT sum(amount) FROM payments WHERE subscription_id=s.id),0) AS due FROM subscriptions s JOIN members m ON m.id=s.member_id WHERE s.gym_id=$1 AND m.deleted_at IS NULL AND (s.end_date BETWEEN CURRENT_DATE AND CURRENT_DATE+7 OR s.price>COALESCE((SELECT sum(amount) FROM payments WHERE subscription_id=s.id),0)) ORDER BY s.end_date`,[g]);
