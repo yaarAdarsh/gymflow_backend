@@ -16,13 +16,21 @@ export async function register(req, res) {
 export async function login(req, res) {
   session(res, await service.login(req.body));
 }
+// export function logout(req, res) {
+//   res.clearCookie("gymflow", {
+//     httpOnly: true,
+//     sameSite: "lax",
+//     secure: cookie.secure,
+//   });
+//   res.json({ ok: true });
+// }
+
 export function logout(req, res) {
-  res.clearCookie("gymflow", {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: cookie.secure,
-  });
-  res.json({ ok: true });
+  const { maxAge, expires, ...cookieOptions } = cookie;
+
+  res.clearCookie("gymflow", cookieOptions);
+
+  return res.status(200).json({ ok: true });
 }
 export async function me(req, res) {
   res.json(await service.me(req.auth));
